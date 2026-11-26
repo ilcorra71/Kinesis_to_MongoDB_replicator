@@ -1,0 +1,7 @@
+/config.local.json
+/.env
+/.venv/
+/kinesis_mongodb_checkpoints/
+__pycache__/
+*.py[cod]
+.DS_Store

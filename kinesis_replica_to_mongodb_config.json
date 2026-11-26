@@ -1,0 +1,56 @@
+{
+  "aws": {
+    "region_name": <AWS_REGION>,
+    "access_key_id": <AWS_ACCESS_KEY>,
+    "secret_access_key": <AWS_SECRET_ACCESS_KEY>,
+    "session_token": "",
+    "kinesis_stream_name": "dynamodb_stream_logger",
+    "initial_iterator_type": "TRIM_HORIZON",
+    "get_records_limit": 1000,
+    "polling_interval_seconds": 0.2,
+    "max_retry_attempts": 10,
+    "retry_mode": "standard"
+  },
+  "mongodb": {
+    "uri": <MONGODB_URI>,
+    "database": "test",
+    "writer_threads": 8,
+    "bulk_batch_size": 500,
+    "bulk_flush_interval_seconds": 0.5,
+    "server_selection_timeout_ms": 10000,
+    "connect_timeout_ms": 10000,
+    "socket_timeout_ms": 30000,
+    "retry_writes": true,
+    "appname": "kinesis-replica-to-mongodb"
+  },
+  "replication": {
+    "collection_field": "table",
+    "operation_field": "op",
+    "document_field": "doc",
+    "collection_mappings": {
+      "table1": "table1_target_collection",
+      "table2": "table2_target_collection",
+      "table3": "table3_target_collection"
+    },
+    "allow_payload_as_document": false,
+    "primary_keys": {
+      "table1": [
+        "field1Id",
+        "field2Id"
+      ],
+      "table2": [
+        "field1Id",
+        "field2Id"
+      ],
+      "table3": [
+        "field1Id",
+        "field2Id"
+      ]
+    }
+  },
+  "runtime": {
+    "checkpoint_dir": "./kinesis_mongodb_checkpoints",
+    "queue_max_size": 10000,
+    "log_level": "INFO"
+  }
+}
